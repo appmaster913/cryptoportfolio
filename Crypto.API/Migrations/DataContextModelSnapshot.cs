@@ -23,6 +23,8 @@ namespace Crypto.API.Migrations
 
                     b.Property<string>("Name");
 
+                    b.Property<decimal>("Quantity");
+
                     b.HasKey("Id");
 
                     b.ToTable("Coins");
