@@ -23,15 +23,55 @@ namespace Crypto.API.Migrations
 
                     b.Property<string>("Name");
 
+                    b.Property<int?>("PortfolioID");
+
                     b.Property<decimal>("Quantity");
 
-                    b.Property<int>("UserId");
+                    b.Property<int?>("UserId");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("PortfolioID");
 
                     b.HasIndex("UserId");
 
                     b.ToTable("CoinsHodle");
+                });
+
+            modelBuilder.Entity("Crypto.API.Models.Portfolio", b =>
+                {
+                    b.Property<int>("PortfolioID")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<string>("PortfolioName");
+
+                    b.Property<int?>("UserId");
+
+                    b.HasKey("PortfolioID");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Portfolio");
+                });
+
+            modelBuilder.Entity("Crypto.API.Models.Transactions", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<double>("AmountBuy");
+
+                    b.Property<double>("AmountSell");
+
+                    b.Property<int?>("CoinsHodleId");
+
+                    b.Property<DateTime>("Date");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CoinsHodleId");
+
+                    b.ToTable("Transactions");
                 });
 
             modelBuilder.Entity("Crypto.API.Models.User", b =>
@@ -52,10 +92,27 @@ namespace Crypto.API.Migrations
 
             modelBuilder.Entity("Crypto.API.Models.CoinsHodle", b =>
                 {
-                    b.HasOne("Crypto.API.Models.User", "user")
+                    b.HasOne("Crypto.API.Models.Portfolio", "Portfolio")
+                        .WithMany("coinsHodle")
+                        .HasForeignKey("PortfolioID");
+
+                    b.HasOne("Crypto.API.Models.User")
                         .WithMany("coinHodles")
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .HasForeignKey("UserId");
+                });
+
+            modelBuilder.Entity("Crypto.API.Models.Portfolio", b =>
+                {
+                    b.HasOne("Crypto.API.Models.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId");
+                });
+
+            modelBuilder.Entity("Crypto.API.Models.Transactions", b =>
+                {
+                    b.HasOne("Crypto.API.Models.CoinsHodle", "CoinsHodle")
+                        .WithMany("Transactions")
+                        .HasForeignKey("CoinsHodleId");
                 });
 #pragma warning restore 612, 618
         }
