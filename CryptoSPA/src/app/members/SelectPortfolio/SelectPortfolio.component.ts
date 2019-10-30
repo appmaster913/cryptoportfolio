@@ -122,6 +122,10 @@ export class SelectPortfolioComponent implements OnInit {
     });
   }
 
+  viewAllPortfolio() {
+    // this.route.navigate(['./allcoins']);
+    this.route.navigateByUrl('/allCoins');
+  }
 
   loggedIn() {
     return this.authService.loggedIn();
