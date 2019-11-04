@@ -114,7 +114,7 @@ export class AllCoinsComponent implements OnInit {
         // gets the icon location and puts in coinsnImageList
         for (let i = 0; i < this.AllcoinsnImageList.length; i++) {
           this.AllcoinsnImageList[i].imageLocation = 'assets/images/' + this.AllcoinsnImageList[i].name + '.png';
-          console.log(this.AllcoinsnImageList[i].imageLocation);
+          // console.log(this.AllcoinsnImageList[i].imageLocation);
         }
 
 
