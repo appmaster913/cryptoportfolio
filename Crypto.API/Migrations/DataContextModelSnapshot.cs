@@ -19,6 +19,21 @@ namespace Crypto.API.Migrations
                 .HasAnnotation("Relational:MaxIdentifierLength", 128)
                 .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
+            modelBuilder.Entity("Crypto.API.Models.CoinNames", b =>
+                {
+                    b.Property<int>("id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("CoinName");
+
+                    b.Property<int>("Coinid");
+
+                    b.HasKey("id");
+
+                    b.ToTable("CoinNames");
+                });
+
             modelBuilder.Entity("Crypto.API.Models.CoinsHodle", b =>
                 {
                     b.Property<int>("Id")
@@ -55,6 +70,27 @@ namespace Crypto.API.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Portfolio");
+                });
+
+            modelBuilder.Entity("Crypto.API.Models.PriceHistory", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<DateTime>("DateTime");
+
+                    b.Property<decimal>("PriceUSD");
+
+                    b.Property<int>("coinid");
+
+                    b.Property<decimal>("priceBTC");
+
+                    b.Property<decimal>("priceETH");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("PriceHistory");
                 });
 
             modelBuilder.Entity("Crypto.API.Models.Transactions", b =>
